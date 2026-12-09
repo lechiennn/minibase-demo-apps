@@ -13,7 +13,7 @@ App mẫu để demo và kiểm thử end-to-end [Minibase](https://github.com/l
 
 ## `frontend`: App chính để demo
 
-Trang tự cập nhật mỗi giây, không cần tải lại. Các biến môi trường (đều tuỳ chọn):
+Trang tự cập nhật mỗi 5 giây, không cần tải lại. Các biến môi trường (đều tuỳ chọn):
 
 | Biến | Ý nghĩa | Ví dụ |
 |---|---|---|

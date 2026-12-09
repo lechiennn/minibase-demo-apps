@@ -97,7 +97,7 @@
         $('state').textContent = ok ? '● Đang hoạt động' : '● Mất kết nối';
         $('state').style.color = ok ? '#15803d' : '#dc2626';
         $('count').textContent = `${total - failed}/${total} lần kiểm tra thành công`;
-        setTimeout(check, 1000);
+        setTimeout(check, 5000);
       }
 
       $('reload').addEventListener('click', () => location.reload());
