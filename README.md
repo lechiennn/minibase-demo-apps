@@ -1,15 +1,15 @@
-# examples — App mẫu
+# minibase-demo-apps
 
-Mỗi thư mục là một App nhỏ có `Dockerfile`, không dùng thư viện ngoài, dùng để demo và kiểm thử end-to-end.
+App mẫu để demo và kiểm thử end-to-end [Minibase](https://github.com/lechiennn/minibase), nền tảng PaaS thu nhỏ. Mỗi thư mục là một App nhỏ có `Dockerfile`, không dùng thư viện ngoài.
 
 | Thư mục gốc | Công nghệ | Image chạy | Port |
 |---|---|---|---|
-| **`examples/frontend`** | Trang web HTML/CSS/JS + busybox `httpd` | `busybox:1.37` | 8080 |
-| `examples/go-http` | Go `net/http` | `scratch` | 8080 |
-| `examples/node-http` | Node.js `node:http` | `node:24-alpine` | 3000 |
-| `examples/python-http` | Python `http.server` | `python:3.13-alpine` | 8000 |
+| **`frontend`** | Trang web HTML/CSS/JS + busybox `httpd` | `busybox:1.37` | 8080 |
+| `go-http` | Go `net/http` | `scratch` | 8080 |
+| `node-http` | Node.js `node:http` | `node:24-alpine` | 3000 |
+| `python-http` | Python `http.server` | `python:3.13-alpine` | 8000 |
 
-Để deploy, tạo App với URL của repo công khai chứa thư mục này, rồi nhập **Thư mục gốc** và **Port** theo bảng. Mỗi App dùng biến `PORT` do Minibase truyền vào; nếu chạy riêng thì dùng port trong bảng.
+Để deploy, tạo App trên Minibase với repo `https://github.com/lechiennn/minibase-demo-apps`, nhánh `main`, rồi nhập **Thư mục gốc** và **Port** theo bảng. Mỗi App dùng biến `PORT` do Minibase truyền vào; nếu chạy riêng thì dùng port trong bảng.
 
 ## `frontend`: App chính để demo
 
@@ -26,7 +26,7 @@ Các giá trị này **hiển thị công khai**, không dùng để chứa bí 
 1. **Deploy:** tạo App rồi mở URL. Trang hiện tên App, commit và thời điểm container khởi động.
 2. **Sửa env:** đổi `TITLE` và `COLOR`. Khi deploy xong, trang tự đổi nội dung và màu nền.
 3. **Không gián đoạn:** theo dõi các thanh trạng thái trong lúc deploy. Mỗi thanh là một lần kiểm tra: xanh là thành công, đỏ là thất bại.
-4. **Webhook:** sửa `index.html` rồi push. Khi deploy xong, trang hiện commit mới và nút tải lại.
+4. **Webhook:** cấu hình webhook của App trên repo này, sửa `frontend/index.html` rồi push. Khi deploy xong, trang hiện commit mới và nút tải lại.
 5. **Rollback:** quay về Deployment cũ. Nội dung và màu nền trở lại như trước.
 
 Trong lúc chuyển phiên bản, trang có thể hiện xen kẽ bản cũ và bản mới trong chốc lát.
